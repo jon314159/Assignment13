@@ -8,6 +8,8 @@ from sqlalchemy.orm import relationship
 from app.core.config import get_settings
 from app.database import Base
 from app.models.calculation import Calculation
+from app.auth.redis_client import add_to_blacklist, is_blacklisted
+from sqlalchemy.orm import Mapped, mapped_column
 
 settings = get_settings()
 
@@ -24,7 +26,7 @@ class User(Base):
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, unique=True, index=True)
     username = Column(String(50), unique=True, nullable=False, index=True)
     email = Column(String, unique=True, nullable=False, index=True)
-    password = Column(String, nullable=False)
+    password: Mapped[str] = mapped_column(String, nullable=False)
     
     # Personal information
     first_name = Column(String(50), nullable=False)
